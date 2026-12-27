@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>StudyTrack</h1>
+    <button id="themeBtn" type="button">Dark mode</button>
+  </header>
+
+  <main>
+    <section class="card progress-card">
+      <h2 id="progressText">No tasks yet</h2>
+      <progress id="progressBar" max="100" value="0" aria-labelledby="progressText"></progress>
+    </section>
+
+    <aside>
+      <section class="card">
+        <h2>Subjects</h2>
+        <form id="subjectForm">
+          <input id="subjectName" placeholder="e.g. Database Systems" aria-label="Subject name" required maxlength="50">
+          <button id="subjectSubmit">Add subject</button>
+        </form>
+        <ul id="subjectList"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Upcoming deadlines</h2>
+        <ul id="upcomingList"></ul>
+      </section>
+    </aside>
+
+    <div class="content">
+      <section class="card">
+        <h2>Add a task</h2>
+        <form id="taskForm">
+          <input id="taskTitle" placeholder="Task title" aria-label="Task title" required maxlength="80">
+          <select id="taskSubject" aria-label="Subject" required></select>
+          <select id="taskType" aria-label="Type">
+            <option>Assignment</option>
+            <option>Quiz</option>
+            <option>Exam</option>
+          </select>
+          <input id="taskDate" type="date" aria-label="Deadline" required>
+          <button id="taskSubmit">Add task</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Your tasks</h2>
+        <div class="filters">
+          <select id="filterSubject" aria-label="Filter by subject"></select>
+          <select id="filterStatus" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+        <ul id="taskList"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

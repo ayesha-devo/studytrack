@@ -1,0 +1,75 @@
+/* Colours live in variables, so dark mode only has to change these */
+:root {
+  --bg: #f6f3fd;
+  --card: #ffffff;
+  --text: #2e2548;
+  --muted: #6f668a;
+  --purple: #c9b6f5;
+  --soft: #eee8fc;
+  --danger: #b3315f;
+}
+body.dark {
+  --bg: #17131f;
+  --card: #221c30;
+  --text: #f1edfa;
+  --muted: #aea5c6;
+  --purple: #8d73d1;
+  --soft: #30274a;
+  --danger: #ff91b4;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px 16px;
+}
+
+header, li, .filters { display: flex; align-items: center; gap: 10px; }
+header { justify-content: space-between; margin-bottom: 20px; }
+h2 { font-size: 1.05rem; margin-bottom: 12px; }
+
+main { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+aside, .content { display: grid; gap: 20px; min-width: 0; }
+
+.card { background: var(--card); border-radius: 20px; padding: 20px; }
+.progress-card { grid-column: 1 / -1; background: var(--purple); }
+
+progress { width: 100%; height: 18px; appearance: none; border: 0; }
+progress::-webkit-progress-bar { background: var(--card); border-radius: 9px; }
+progress::-webkit-progress-value { background: #7c5cc9; border-radius: 9px; }
+progress::-moz-progress-bar { background: #7c5cc9; border-radius: 9px; }
+
+form { display: grid; gap: 10px; }
+input, select, button {
+  font: inherit;
+  color: inherit;
+  border-radius: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--purple);
+  background: var(--card);
+  min-width: 0;
+}
+button { background: var(--soft); cursor: pointer; }
+form button { background: var(--purple); font-weight: 600; }
+:focus-visible { outline: 3px solid #7c5cc9; outline-offset: 2px; }
+
+ul { list-style: none; }
+li { flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--soft); }
+li .info { flex: 1; min-width: 150px; overflow-wrap: anywhere; }
+li small { display: block; color: var(--muted); }
+li input[type="checkbox"] { width: 20px; height: 20px; accent-color: #7c5cc9; }
+li button { padding: 4px 10px; font-size: .85rem; }
+.done strong { text-decoration: line-through; color: var(--muted); }
+.overdue small, .delete { color: var(--danger); }
+.filters { margin-bottom: 10px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; }
+}
